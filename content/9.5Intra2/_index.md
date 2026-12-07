@@ -433,7 +433,7 @@ lastFlash = ticks_ms()
 try:
     while index_lettre_actuelle < len(MOT_SECRET):
         cur_btn_state = btn.value()
-        curLettreEnChiffre = int(max(0, min(25, (adc.read() / MAX_VALUE_ADC) * 26 ))  + 65)
+        curLettreEnChiffre = int(max(0, min(25, (adc.read() / (MAX_VALUE_ADC + 1)) * 26 ))  + 65)
         if curLettreEnChiffre != lastLettreEnChiffre:
             afficherLettre(i2c, chr(curLettreEnChiffre), lettreMapping)
         distLettre = abs(curLettreEnChiffre - ord(MOT_SECRET[index_lettre_actuelle]))
